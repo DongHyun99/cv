@@ -87,8 +87,12 @@ CV/
 | `note` | (선택) 저자 줄 끝에 작게: `* Equal contribution · † Corresponding author` |
 | `short` | 썸네일 대신 보일 짧은 이름 + 썸네일 파일명 |
 | `thumb` | (선택) 썸네일 경로를 직접 지정 |
-| `paper` `arxiv` `pdf` `code` `project` `slides` `poster` `video` | 있는 것만 버튼으로 표시 |
+| `paper` `arxiv` `pdf` `code` `project` `slides` `poster` `video` | 있는 것만 버튼으로 표시. 링크 대신 `soon`이라고 적으면 누를 수 없는 "coming soon" 버튼 |
 | `bibtex` | `.bib` 파일 경로(예: `files/bib/TAVER.bib`)면 버튼을 눌렀을 때 항목 아래에 펼쳐지고 Copy 버튼이 생김. 일반 URL이면 링크 |
+| `abstract` | (선택) 초록. 한 줄로 적는다. 논문 상세 화면에 표시 |
+| `figure` | (선택) 상세 화면의 큰 그림 경로. 없으면 `images/pubs/<short>.pdf` → 썸네일 순으로 찾음 |
+
+**논문 상세 화면**: 목록에서 제목이나 썸네일을 누르면 `#pub-<short 소문자-하이픈>` 주소(예: `#pub-cadm-sr`)로 이동해 그 논문만 보여 준다. 제목·저자·학회·버튼, 큰 그림, Abstract 순. `← Publications`나 브라우저 뒤로 가기로 목록에 돌아온다. 큰 그림은 같은 이름의 PDF가 있으면 그걸 화면 폭에 맞춰 선명하게 그린다(열 때만 불러옴).
 
 **썸네일 찾는 순서**
 1. `thumb`에 적은 경로
@@ -121,6 +125,7 @@ uv run --with pymupdf python -c "import pymupdf,sys;p=pymupdf.open(sys.argv[1])[
 | `## 제목` | 뉴스 내용 한 줄 |
 | `date` | 날짜 |
 | `type` | 배지: `Paper`, `Award`, `Grant`, `Position`, `Preprint`, `Talk` … |
+| `venue` | (선택) 학회·저널명. 제목 안의 같은 글자를 Publications 의 venue 와 같은 파란색 굵게 표시: `venue: Neurocomputing` |
 
 ### `research.md`
 

@@ -7,7 +7,7 @@
 // 섹션 순서와 사용하는 파일. 순서를 바꾸거나 줄을 지우면 페이지에도 그대로 반영된다.
 const SECTIONS = [
   { id: "news", title: "News", file: "news.md", render: renderNews },
-  { id: "publications", title: "Publications", file: "publications.md", render: renderPubs },
+  { id: "publications", title: "Publications", file: "publications.md", render: renderPubs, detail: renderPubDetails },
   { id: "patents", title: "Patents", file: "patents.md", render: renderPatents },
   { id: "research", title: "Research Projects", file: "research.md", render: renderResearch },
   { id: "experience", title: "Experience", file: "experience.md", render: renderTimeline },
@@ -159,7 +159,15 @@ function renderProfile(doc) {
 
 function renderNews(doc) {
   return `<table>${byDate(doc.entries).map(e =>
-    `<tr><td>${when(e)}</td><td><div class="nw">${badge(e.fields.type)}<div>${inline(e.title)}${desc(e)}</div></div></td></tr>`).join("")}</table>`;
+    `<tr><td>${when(e)}</td><td><div class="nw">${badge(e.fields.type)}<div>${newsTitle(e)}${desc(e)}</div></div></td></tr>`).join("")}</table>`;
+}
+
+// venue 를 적은 소식은 제목 안의 그 글자(**굵게** 포함)를 Publications 의 학회·저널명과 같은 색으로
+function newsTitle(e) {
+  const html = inline(e.title), v = e.fields.venue;
+  if (!v) return html;
+  const name = esc(v).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return html.replace(new RegExp(`(?:<strong>)?${name}(?:</strong>)?`), `<strong class="vn">${esc(v)}</strong>`);
 }
 
 // 저자 이름 바로 뒤의 *, †, ‡ (공동 1저자·교신저자 표시)는 위첨자로
@@ -178,31 +186,71 @@ function renderPubs(doc) {
     : "";
   let html = filters, year = null;
   for (const p of pubs) {
-    const f = p.fields;
+    const f = p.fields, s = pubSlug(p);
     const y = dateKey(f.date).slice(0, 4) || "Other";
     if (y !== year) { year = y; html += `<div class="year" data-year="${y}">${y}</div>`; }
-    // thumb 를 적었으면 그 이미지, 아니면 images/pubs/<short 그대로 또는 소문자-하이픈>.(png|jpg|jpeg|webp) 를 찾아보고, 없으면 short 글자
-    const slug = (f.short || "").trim();
-    const names = [...new Set([slug, slug.toLowerCase().replace(/[^\w]+/g, "-").replace(/^-|-$/g, "")])].filter(Boolean);
-    let cands = f.thumb ? [f.thumb] : names.flatMap(n => THUMB_EXT.map(x => `images/pubs/${n}.${x}`));
-    // 빌드 때는 실제 있는 파일만 남기고, 이미지면 <img> 로 바로 넣는다(브라우저가 후보를 더듬지 않게)
-    if (BUILD.exists) cands = cands.filter(BUILD.exists);
-    const thumb = BUILD.exists && cands[0] && !/\.pdf$/i.test(cands[0])
-      ? `<div class="th"><img src="${esc(encodeURI(cands[0]))}" alt="${esc(slug)}"></div>`
-      : `<div class="th"${cands.length ? ` data-src="${esc(cands.map(encodeURI).join("|"))}"` : ""}>${esc(slug)}</div>`;
-    // bibtex 가 .bib 파일이면 새 탭 대신 항목 아래에 펼쳐 보여주고 복사 버튼을 단다
-    const bib = /\.bib$/i.test(f.bibtex || "") ? f.bibtex : "";
-    const btns = PUB_LINKS.filter(k => f[k]).map(k => k === "bibtex" && bib
-      ? `<button type="button" data-bib="${esc(encodeURI(bib))}">bibtex</button>`
-      : `<a href="${esc(f[k])}" target="_blank" rel="noopener">${k}</a>`).join("");
-    const tags = (f.tag || "").split(",").map(t => t.trim()).filter(Boolean);
-    html += `<div class="pub" data-year="${y}" data-topic="${esc(topicsOf(p).join("|"))}">${thumb}<div>
-      <h3>${inline(p.title)}</h3><div class="au">${authors(f.authors)}${f.note ? `<span class="an">${inline(f.note)}</span>` : ""}</div>
-      <div class="ven">${inline(f.venue || "")}${tags.map(t => badge(t, "hl")).join("")}</div>${desc(p)}
-      ${btns ? `<div class="act">${btns}</div>` : ""}
-      ${bib ? bibBox(bib) : ""}</div></div>`;
+    // 썸네일과 제목을 누르면 논문 상세 화면(#pub-<slug>)으로
+    const thumb = imgBox("a", "th", `href="#pub-${s}"`, pubImages(f, false), (f.short || "").trim());
+    html += `<div class="pub" id="p-${s}" data-year="${y}" data-topic="${esc(topicsOf(p).join("|"))}">${thumb}<div>
+      <h3><a href="#pub-${s}">${inline(p.title)}</a></h3>${pubMeta(p)}</div></div>`;
   }
   return html;
+}
+
+// 논문 상세 화면: 평소에는 숨겨 두고, 주소가 #pub-<slug> 일 때만 이것 하나만 보여 준다(main() 의 route)
+function renderPubDetails(doc) {
+  return byDate(doc.entries).map(p => {
+    const f = p.fields, s = pubSlug(p);
+    const fig = pubImages(f, true);
+    return `<article class="pubd" id="pub-${s}" hidden>
+      <a class="back" href="#p-${s}">← Publications</a>
+      <h1>${inline(p.title)}</h1>${pubMeta(p)}
+      ${fig.length ? imgBox("figure", "pfig", "", fig, "") : ""}
+      ${f.abstract ? `<h2>Abstract</h2><p class="abs">${inline(f.abstract)}</p>` : ""}</article>`;
+  }).join("");
+}
+
+const pubSlug = p => (p.fields.short || p.title).toLowerCase().replace(/[^\w]+/g, "-").replace(/^-|-$/g, "");
+
+// 그림 후보 경로. 썸네일: thumb → images/pubs/<short 그대로 또는 소문자-하이픈>.(png|jpg|jpeg|webp|pdf)
+// 상세 화면(big): figure → thumb → 같은 이름의 PDF 먼저(크게 그려도 선명하니까), 그다음 이미지
+function pubImages(f, big) {
+  const own = big && f.figure || f.thumb;
+  if (own) return BUILD.exists ? [own].filter(BUILD.exists) : [own];
+  const slug = (f.short || "").trim();
+  const names = [...new Set([slug, slug.toLowerCase().replace(/[^\w]+/g, "-").replace(/^-|-$/g, "")])].filter(Boolean);
+  const exts = big ? ["pdf", ...THUMB_EXT.filter(x => x !== "pdf")] : THUMB_EXT;
+  const cands = exts.flatMap(x => names.map(n => `images/pubs/${n}.${x}`));
+  // 빌드 때는 실제 있는 파일만 남긴다
+  return BUILD.exists ? cands.filter(BUILD.exists) : cands;
+}
+
+// 그림 칸. 빌드 때 찾은 첫 후보가 이미지면 <img> 를 바로 넣고,
+// 아니면 브라우저가 data-src 후보를 차례로 시도한다(PDF는 첫 페이지를 그림). 다 실패하면 label 글자.
+function imgBox(tag, cls, attrs, cands, label) {
+  const open = `<${tag} class="${cls}"${attrs ? " " + attrs : ""}`;
+  return BUILD.exists && cands[0] && !/\.pdf$/i.test(cands[0])
+    ? `${open}><img src="${esc(encodeURI(cands[0]))}" alt="${esc(label)}"></${tag}>`
+    : `${open}${cands.length ? ` data-src="${esc(cands.map(encodeURI).join("|"))}"` : ""}>${esc(label)}</${tag}>`;
+}
+
+// 저자 · 학회+태그 · 한 줄 요약 · 링크 버튼 · BibTeX. 목록과 상세 화면이 같이 쓴다.
+function pubMeta(p) {
+  const f = p.fields;
+  // bibtex 가 .bib 파일이면 새 탭 대신 항목 아래에 펼쳐 보여주고 복사 버튼을 단다
+  const bib = /\.bib$/i.test(f.bibtex || "") ? f.bibtex : "";
+  // 링크 대신 soon 이라고 적은 것들은 누를 수 없는 "coming soon" 버튼 하나로 모아 표시
+  const isSoon = k => /^(coming )?soon$/i.test(f[k].trim());
+  const soon = PUB_LINKS.filter(k => f[k] && isSoon(k));
+  const btns = PUB_LINKS.filter(k => f[k] && !isSoon(k)).map(k => k === "bibtex" && bib
+    ? `<button type="button" data-bib="${esc(encodeURI(bib))}">bibtex</button>`
+    : `<a href="${esc(f[k])}" target="_blank" rel="noopener">${k}</a>`).join("")
+    + (soon.length ? `<span class="soon" title="${esc(soon.join(", "))}: coming soon">coming soon</span>` : "");
+  const tags = (f.tag || "").split(",").map(t => t.trim()).filter(Boolean);
+  return `<div class="au">${authors(f.authors)}${f.note ? `<span class="an">${inline(f.note)}</span>` : ""}</div>
+      <div class="ven">${inline(f.venue || "")}${tags.map(t => badge(t, "hl")).join("")}</div>${desc(p)}
+      ${btns ? `<div class="act">${btns}</div>` : ""}
+      ${bib ? bibBox(bib) : ""}`;
 }
 
 // 빌드 때는 .bib 내용을 미리 넣어 둔다(크롤러도 읽을 수 있게). 브라우저에서는 처음 펼칠 때 불러온다.
@@ -297,6 +345,7 @@ function renderPage(profile, docs) {
   const shown = SECTIONS.map((s, i) => ({ ...s, doc: docs[i] })).filter(s => s.doc && s.doc.entries.length);
   const content = (profile ? renderProfile(profile) : "") +
     shown.map(s => `<section id="${s.id}"><h2>${s.title}</h2>${s.render(s.doc)}</section>`).join("") +
+    shown.map(s => s.detail ? s.detail(s.doc) : "").join("") +
     `<footer>© ${new Date().getFullYear()} ${inline(profile?.title || "")}</footer>`;
   const nav = [{ id: "about", title: "About" }, ...shown].map(s => `<a href="#${s.id}">${s.title}</a>`).join("");
   return { title: profile?.title || "Your Name", content, nav };
@@ -333,13 +382,15 @@ async function main() {
     document.getElementById("mnav").innerHTML = page.nav;
   }
 
-  // 논문 썸네일: 후보 경로를 차례로 시도해서 처음 열리는 이미지(또는 PDF 첫 페이지)로 교체
-  root.querySelectorAll(".th[data-src]").forEach(el => {
+  // 그림 칸: 후보 경로를 차례로 시도해서 처음 열리는 이미지(또는 PDF 첫 페이지)로 교체.
+  // 상세 화면 그림은 숨겨져 있어서, 열 때(route) 그 폭에 맞춰 불러온다. 다 실패하면 상세 그림 칸은 없앤다.
+  const loadImg = el => {
     const list = el.dataset.src.split("|").filter(Boolean);
+    el.removeAttribute("data-src");
     const show = src => { const img = new Image(); img.alt = el.textContent; img.src = src; el.replaceChildren(img); };
     const next = () => {
       const src = list.shift();
-      if (!src) return;
+      if (!src) { if (el.classList.contains("pfig")) el.remove(); return; }
       if (/\.pdf$/i.test(src)) { pdfThumb(src, el.clientWidth).then(show, next); return; }
       const img = new Image();
       img.onload = () => show(src);
@@ -347,7 +398,8 @@ async function main() {
       img.src = src;
     };
     next();
-  });
+  };
+  root.querySelectorAll(".th[data-src]").forEach(loadImg);
 
   // 논문 필터: 해당 주제만 보이고, 비게 된 연도 제목은 숨김
   root.querySelectorAll(".filters button").forEach(b => b.onclick = () => {
@@ -361,7 +413,7 @@ async function main() {
 
   // BibTeX: 처음 누를 때 파일을 불러오고, 누를 때마다 펼침/접힘
   root.querySelectorAll("[data-bib]").forEach(b => b.onclick = async () => {
-    const box = b.closest(".pub").querySelector(".bibbox");
+    const box = b.closest(".pub, .pubd").querySelector(".bibbox");
     const pre = box.querySelector("pre");
     if (!box.dataset.loaded) {
       const r = await fetch(b.dataset.bib).catch(() => null);
@@ -381,14 +433,40 @@ async function main() {
   // 목차: 지금 보고 있는 섹션 표시
   const links = [...document.querySelectorAll("#toc a")];
   const spy = () => {
+    if (root.querySelector(".pubd:not([hidden])")) {
+      links.forEach(a => a.classList.toggle("on", a.hash === "#publications"));
+      return;
+    }
     let k = 0;
     links.forEach((a, i) => { const s = document.getElementById(a.hash.slice(1)); if (s && s.getBoundingClientRect().top < 120) k = i; });
     if (innerHeight + scrollY >= document.body.scrollHeight - 4) k = links.length - 1;
     links.forEach((a, i) => a.classList.toggle("on", i === k));
   };
   addEventListener("scroll", spy, { passive: true });
-  spy();
-  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+
+  // 주소가 #pub-<slug> 이면 그 논문 상세 화면만, 아니면 본래 페이지를 보여 주고 해당 위치로 스크롤.
+  // 뒤로 가기로 돌아오면 보던 위치를 되찾는다.
+  const siteTitle = document.title;
+  let listY = 0;
+  const route = () => {
+    const target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    const detail = target && target.classList.contains("pubd") ? target : null;
+    const wasList = !root.querySelector(".pubd:not([hidden])");
+    if (detail && wasList) listY = scrollY;
+    for (const el of root.children) el.hidden = detail ? el !== detail && el.tagName !== "FOOTER" : el.classList.contains("pubd");
+    if (detail) {
+      detail.querySelectorAll(".pfig[data-src]").forEach(loadImg);
+      document.title = `${detail.querySelector("h1").textContent} — ${siteTitle}`;
+      scrollTo(0, 0);
+    } else {
+      document.title = siteTitle;
+      if (target) target.scrollIntoView();
+      else if (!wasList) scrollTo(0, listY);
+    }
+    spy();
+  };
+  addEventListener("hashchange", route);
+  route();
 }
 
 if (typeof module !== "undefined") module.exports = { SECTIONS, BUILD, parse, renderPage };

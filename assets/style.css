@@ -100,6 +100,7 @@ td b { color: var(--tx); }
 .bd.pt { min-width: 0; padding: 1px 7px; margin-right: 8px; letter-spacing: .04em; }
 .nw { display: flex; align-items: baseline; }
 .nw .bd { flex-shrink: 0; }
+.nw .vn { color: var(--ac); }
 
 /* Publications: 제목 → 저자 → 학회 순서, 크기·색으로 위계 구분 */
 .filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
@@ -107,8 +108,12 @@ td b { color: var(--tx); }
 .filters button:hover { border-color: var(--ac); color: var(--ac); }
 .filters button.on { background: var(--ac); border-color: var(--ac); color: #fff; }
 .year { font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--mut); margin: 28px 0 0; font-variant-numeric: tabular-nums; }
-.pub { display: flex; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.pub { display: flex; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 24px; }
 .pub h3 { font-size: 15px; font-weight: 650; color: var(--tx); line-height: 1.45; letter-spacing: -.005em; }
+/* 제목은 링크여도 본문색 그대로, 마우스를 올리면 밑줄만 */
+.pub h3 a { color: var(--tx); }
+a.th:hover { text-decoration: none; }
+a.th:has(img):hover { border-color: var(--ac); }
 .au { font-size: 13px; color: var(--mut); margin-top: 4px; line-height: 1.5; }
 .au strong { color: var(--tx); font-weight: 650; }
 .au sup { font-size: 10px; line-height: 0; margin-left: 1px; }
@@ -118,7 +123,19 @@ td b { color: var(--tx); }
 .th { position: relative; overflow: hidden; width: 136px; height: 90px; background: var(--soft); flex-shrink: 0; display: grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--ac); text-align: center; padding: 4px; margin-top: 2px; }
 .act { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .act a, .act button { font: inherit; font-size: 11.5px; font-weight: 500; line-height: 20px; color: var(--tx2); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 0 10px; cursor: pointer; transition: .15s; }
+.act .soon { font-size: 11.5px; font-weight: 500; line-height: 20px; color: var(--mut); border: 1px dashed var(--line); border-radius: 999px; padding: 0 10px; cursor: default; }
 .act a:hover, .act button:hover, .act button.on { background: var(--ac); border-color: var(--ac); color: #fff; text-decoration: none; }
+/* 논문 상세 화면 (#pub-<slug>) */
+.pubd .back { display: inline-block; font-size: 13px; font-weight: 500; color: var(--mut); margin-bottom: 18px; }
+.pubd .back:hover { color: var(--ac); text-decoration: none; }
+.pubd h1 { font-size: 24px; line-height: 1.35; margin-bottom: 10px; }
+.pubd .au, .pubd .ven { font-size: 14px; }
+.pfig { margin-top: 28px; background: #fff; border: 1px solid var(--line); }
+.pfig:empty { aspect-ratio: 2 / 1; background: var(--soft); }
+.pfig img { display: block; width: 100%; height: auto; }
+:root[data-theme="dark"] .pfig img { filter: brightness(.92); }
+.pubd h2 { margin: 36px 0 10px; }
+.abs { font-size: 14.5px; line-height: 1.75; color: var(--tx2); text-align: justify; hyphens: auto; }
 .bibbox { position: relative; margin-top: 8px; }
 .bibbox pre { font-family: 'DM Mono', monospace; font-size: 11.5px; line-height: 1.55; color: var(--tx2); background: var(--code); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; overflow-x: auto; white-space: pre; }
 .bibbox .copy { position: absolute; top: 6px; right: 6px; font: inherit; font-size: 11px; color: var(--mut); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 0 8px; cursor: pointer; }
