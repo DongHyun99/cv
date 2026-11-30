@@ -81,7 +81,7 @@ CV/
 |---|---|
 | `date` | 정렬 + 연도 구분(2026 / 2025 …) 기준 |
 | `venue` | 학회·저널명 |
-| `tag` | venue 뒤에 ` · `로 이어 붙는 부가 정보. 쉼표로 여러 개: `SCIE, Q1, IF 4.6`, `Oral` |
+| `tag` | venue 뒤에 ` · `로 이어 붙는 부가 정보. 쉼표로 여러 개: `Journal`, `Conference, Poster` |
 | `topic` | 필터 버튼. 논문당 1–2개, 여러 논문에 같은 이름을 재사용: `Vision-Language, Efficient Inference`. 버튼은 해당 논문이 많은 주제부터 정렬 |
 | `authors` | 저자. 본인 이름은 `**굵게**`. 이름 바로 뒤의 `*` `†` `‡`는 위첨자: `**Your Name***†, Coauthor*` |
 | `note` | (선택) 저자 줄 끝에 작게: `* Equal contribution · † Corresponding author` |
@@ -143,7 +143,7 @@ uv run --with pymupdf python -c "import pymupdf,sys;p=pymupdf.open(sys.argv[1])[
 | `caption` | (선택) 그림 아래 작은 설명 |
 | `date` | (선택) 있으면 최신순, 없으면 적은 순서대로 |
 
-그 아래 첫 문단은 "무엇을 왜 했는지" 한두 문장(진하게 표시), `- ` 로 시작하는 줄은 내가 한 일 목록이 된다. 글머리표를 `단어: …` 처럼 콜론으로 시작하면 키로 읽히니 피할 것(`- **TAVER** — …` 처럼 쓰면 안전).
+그 아래 첫 문단은 "무엇을 왜 했는지" 한두 문장(진하게 표시), `- ` 로 시작하는 줄은 내가 한 일 목록이 된다. 글머리표를 `한단어: …` 처럼 한 단어 + 콜론으로 시작하면 키로 읽히니 피할 것. 문장 중간의 콜론은 괜찮다(`- **TAVER** — …` 처럼 쓰면 안전).
 
 ### `experience.md` / `education.md`
 
@@ -168,6 +168,8 @@ uv run --with pymupdf python -c "import pymupdf,sys;p=pymupdf.open(sys.argv[1])[
 | Q1 ~ Q4 | 올리브 (모든 분위 같은 색) |
 | SCI, SCIE, SSCI, Scopus, KCI | 갈색 |
 | best, award, grant, prize, honor | 금색 |
+| journal | 보라 |
+| conference | 주황 |
 | oral | 빨강 |
 | spotlight, highlight | 노랑 |
 | poster | 청록 |

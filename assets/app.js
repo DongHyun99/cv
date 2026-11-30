@@ -78,7 +78,8 @@ function parse(md) {
     let m;
     if ((m = line.match(/^#\s+(.*)/)) && cur === doc && !doc.entries.length) { flush(); doc.title = m[1]; }
     else if ((m = line.match(/^##\s+(.*)/))) { flush(); cur = { title: m[1], fields: {}, body: [], order: doc.entries.length }; doc.entries.push(cur); }
-    else if ((m = line.match(/^[-*]\s+([A-Za-z][\w ]*?)\s*:\s+(.*)$/))) { flush(); cur.fields[m[1].toLowerCase()] = m[2].trim(); }
+    // key 는 한 단어(date, venue, abstract …). "Error analysis shows …: …" 같은 문장 글머리표는 본문으로 남는다
+    else if ((m = line.match(/^[-*]\s+([A-Za-z]\w*)\s*:\s+(.*)$/))) { flush(); cur.fields[m[1].toLowerCase()] = m[2].trim(); }
     else if ((m = line.match(/^[-*]\s+(.*)/))) { flush(); cur.body.push(BULLET + m[1]); }
     else if (!line) flush();
     else para.push(line);
@@ -117,6 +118,8 @@ const TAG_COLORS = [
   [/^q[1-4]$/, ["#edf3e3", "#4f6b22"]],                // 저널 분위: Q1–Q4
   [/\b(sci|scie|ssci|scopus|kci)\b/, ["#f1ece4", "#7a5c33"]], // 색인 종류
   [/best|award|grant|prize|honou?r/, ["#fdf1dc", "#a8650a"]],
+  [/journal/, ["#f1eafe", "#6d3fc4"]],
+  [/conference/, ["#ffedd5", "#c2410c"]],
   [/oral/, ["#fde8e8", "#c0392b"]],
   [/spotlight|highlight/, ["#fff3d6", "#b7791f"]],
   [/poster/, ["#e0f4f1", "#137a6b"]],

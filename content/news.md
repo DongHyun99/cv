@@ -6,7 +6,7 @@
   아무 순서로 추가해도 됩니다.
 -->
 
-## **Robust Shadow Removal via Cross-Attentive Multi-Resolution Diffusion Models** accepted at **Neurocomputing** (SCIE, Q1).
+## **Robust Shadow Removal via Cross-Attentive Multi-Resolution Diffusion Models** accepted at **Neurocomputing**.
 - date: 2026-11-29
 - venue: Neurocomputing
 - type: Paper
@@ -21,12 +21,12 @@
 - venue: arXiv
 - type: Preprint
 
-## **TAVER** published in **ICT Express** (SCIE, Q1).
+## **TAVER** published in **ICT Express**.
 - date: 2026-04
 - venue: ICT Express
 - type: Paper
 
-## **SFR-Net** published in **Multimedia Systems** (SCIE, Q2).
+## **SFR-Net** published in **Multimedia Systems**.
 - date: 2025-12
 - venue: Multimedia Systems
 - type: Paper

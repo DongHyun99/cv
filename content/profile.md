@@ -17,8 +17,8 @@
 - github: https://github.com/DongHyun99
 - linkedin: https://www.linkedin.com/in/donghyun99/
 - cv: files/cv.pdf
-I am a researcher at **ETRI**, Korea, working on vision foundation models and multimodal learning.
+I am a researcher at the **Electronics and Telecommunications Research Institute (ETRI)**, South Korea, working on vision foundation models and multimodal learning.
 
-Pretrained vision models are each good at different things. I study how to **combine the models we already have** instead of training a new one, by learning which expert to trust for each task. I also work on **efficient vision-language models** that spend visual tokens only where detail matters. Going forward, I am interested in **embodied AI** and **world models**.
+Rather than simply scaling up a single model, I am interested in how AI can make better use of the models and compute it already has. Pretrained vision models are each good at different things—I study how to **combine them** by learning which expert to trust for each task. I also work on **efficient vision-language models** that spend visual tokens only where detail matters.
 
-I received my M.S. in Computer Science from Kyonggi University, where I worked on shadow removal.
+Previously, I received my M.S. in Computer Science from Kyonggi University (advised by Prof. Byoung-Dai Lee), where I worked on shadow removal.

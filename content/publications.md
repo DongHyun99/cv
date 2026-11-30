@@ -32,7 +32,7 @@
 ## Robust Shadow Removal via Cross-Attentive Multi-Resolution Diffusion Models
 - date: 2026-11-29
 - venue: Neurocomputing
-- tag: SCIE, Q1, IF 6.7
+- tag: Journal
 - topic: Image Restoration, Diffusion Models
 - authors: **Donghyun Han**, Yuseok Bae, Byoung-Dai Lee
 - short: CaDM-SR
@@ -48,13 +48,12 @@
 - short: COVE
 - abstract: Vision foundation models (VFMs) exhibit complementary strengths shaped by their pretraining objectives. Yet prevailing methods for multi-task dense prediction still train an entire backbone, either by fine-tuning it under multi-task supervision or by distilling multiple VFMs in an additional stage. We ask whether downstream learning can instead compose the frozen representations already available in foundation models. Dense tasks require composite representations that no individual expert provides alone. Realizing them is difficult: simple fusion yields only marginal gains over the best single expert, while learned routing tends to collapse toward candidates that are strong at initialization, starving newly initialized composers of training signal. We present COVE, which constructs pairwise composite candidates through Synergy Composers and routes among raw and composite candidates with a Task-Conditioned Router. To prevent this collapse, COVE combines Gaussian logit perturbation for exploration with counterfactual supervision that selectively increases under-credited routing allocations. On NYUD-v2 and PASCAL-Context, COVE matches or surpasses ViT-L-based methods on most tasks using a smaller frozen encoder pool and roughly half the computation of recent VFM-based competitors, while exceeding the best single frozen expert on every task.
 - arxiv: https://arxiv.org/abs/2606.15765
-- code: https://github.com/DongHyun99/COVE
 - bibtex: files/bib/COVE.bib
 
 ## Task-adaptive Vision Experts Routing via Competency Learning Guided by Predictive Uncertainty
 - date: 2026-04
 - venue: ICT Express
-- tag: SCIE, Q1, IF 4.6
+- tag: Journal
 - topic: Vision Foundation Models, Uncertainty
 - authors: **Donghyun Han**, Yuseok Bae, Jung Uk Kim, Hyung-Il Kim
 - short: TAVER
@@ -66,7 +65,7 @@
 ## Shadow Feature Refinement Network: Progressive Feature Refinement based on Knowledge Distillation for Effective Shadow Removal
 - date: 2025-12
 - venue: Multimedia Systems
-- tag: SCIE, Q2, IF 2.8
+- tag: Journal
 - topic: Image Restoration
 - authors: **Donghyun Han**, Byoung-Dai Lee
 - short: SFR-Net

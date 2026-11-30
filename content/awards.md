@@ -7,7 +7,7 @@
 ## Top 10% (78th of 844 teams), LG Aimers Data Intelligence @ LG AI Research
 - date: 2024
 
-## Encouragement Prize, Digital Pathology AI Hackathon @ Catholic University of Korea
+## Honorable Mention, Digital Pathology AI Hackathon @ Catholic University of Korea
 - date: 2023
 
 ## Bronze Prize, Undergraduate Paper Competition @ KIIT
@@ -22,8 +22,8 @@
 ## Gold Prize, Capstone Design and Idea Hackathon @ KIIS
 - date: 2021
 
-## Outstanding Business Plan Award & Encouragement Prize, SW Startup Competition @ SW-Centered University Program
+## Outstanding Business Plan Award & Honorable Mention, SW Startup Competition @ SW-Centered University Program
 - date: 2021
 
-## Outstanding Prize, Programming Competition @ Kyonggi University
+## Excellence Award, Programming Competition @ Kyonggi University
 - date: 2017
