@@ -371,13 +371,6 @@ async function load(file) {
 }
 
 async function main() {
-  // 다크/라이트 전환. 초기값은 index.html <head> 에서 정한다
-  document.getElementById("theme")?.addEventListener("click", () => {
-    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    localStorage.setItem("theme", next);
-  });
-
   const root = document.getElementById("content");
   // 배포본은 빌드 때 내용이 이미 들어 있다. 로컬 미리보기는 여기서 md 를 읽어 그린다.
   if (!root.dataset.prerendered) {

@@ -70,7 +70,7 @@ CV/
 | `# 이름` | 맨 위 제목 줄이 이름 (브라우저 탭 제목도 됨) |
 | `native` | (선택) 이름 옆에 작게 붙는 다른 표기, 예: `한동현` |
 | `photo` | 사진 경로, 예: `images/profile.jpg` |
-| `keywords` | 이름 아래 파란 키워드 줄 |
+| `keywords` | 이름 아래 키워드 줄 |
 | `position`, `affiliation` | 직함, 소속 |
 | `email`, `scholar`, `alphaxiv`, `github`, `linkedin`, `twitter`, `cv` | 있는 것만 링크 버튼으로 표시 |
 | `stats` | 소개 아래 회색 요약 한 줄 |
@@ -126,7 +126,7 @@ uv run --with pymupdf python -c "import pymupdf,sys;p=pymupdf.open(sys.argv[1])[
 | `## 제목` | 뉴스 내용 한 줄 |
 | `date` | 날짜 |
 | `type` | 배지: `Paper`, `Award`, `Grant`, `Position`, `Preprint`, `Talk` … |
-| `venue` | (선택) 학회·저널명. 제목 안의 같은 글자를 Publications 의 venue 와 같은 파란색 굵게 표시: `venue: Neurocomputing` |
+| `venue` | (선택) 학회·저널명. 제목 안의 같은 글자를 포인트 색 굵게 표시: `venue: Neurocomputing` |
 
 ### `research.md`
 
@@ -137,7 +137,7 @@ uv run --with pymupdf python -c "import pymupdf,sys;p=pymupdf.open(sys.argv[1])[
 | `## 과제/연구 이름` | 예: `Competency-Aware Machine Learning (CAML)` |
 | `tag` | 분야·과제 키워드, 쉼표로 **최대 2개** (3개 이상 적으면 앞의 2개만 표시): `National R&D, Vision Foundation Models` |
 | `org`, `period` | (선택) 수행 기관, 기간 — 왼쪽 열 |
-| `focus` | (선택) 과제 안에서 내가 맡은 부분 한 줄 — 제목 바로 아래 파란 글씨 |
+| `focus` | (선택) 과제 안에서 내가 맡은 부분 한 줄 — 제목 바로 아래 포인트 색 글씨 |
 | `metric` | (선택) 성과 한 줄 — 맨 아래 초록 `OUTPUT` 줄 |
 | `image` | (선택) 과제 대표 그림 한 장, 예: `images/research/shadow.png`. 설명 아래 16:9 칸에 표시 |
 | `video` | (선택) YouTube 주소. YouTube 썸네일 + 재생 버튼으로 표시되고 누르면 영상으로 이동. `image`도 있으면 그 그림을 썸네일로 씀 |
@@ -196,5 +196,5 @@ uv run --with pymupdf python -c "import pymupdf,sys;p=pymupdf.open(sys.argv[1])[
 ## 그 밖에
 
 - 섹션 순서·이름 변경, 섹션 빼기: `assets/app.js` 맨 위 `SECTIONS`.
-- 포인트 색 변경: `assets/style.css` 맨 위 `--ac`(진한 색), `--soft`(연한 배경). 다크 모드 색은 바로 아래 `:root[data-theme="dark"]`.
-- 다크/라이트: 오른쪽 위 버튼으로 전환. 처음 방문하면 기기 설정을 따르고, 한 번 누르면 브라우저에 기억된다.
+- 포인트 색 변경: `assets/style.css` 맨 위 `--ac`(진한 색), `--soft`(연한 배경). `index.html` 의 `theme-color`도 같이 맞출 것.
+- 화면은 흰색(라이트) 하나만 쓴다. 다크 모드는 없다.
