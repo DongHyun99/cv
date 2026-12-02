@@ -41,8 +41,9 @@
 - code: soon
 
 ## Learning to Orchestrate Vision Foundation Models for Multi-Task Dense Prediction
-- date: 2026-06
-- venue: arXiv preprint
+- date: 2027
+- venue: AAAI 2027
+- tag: Conference
 - topic: Vision Foundation Models, Multi-Task Learning
 - authors: **Donghyun Han**, Yuseok Bae, Jung Uk Kim, Hyung-Il Kim
 - short: COVE

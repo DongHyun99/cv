@@ -6,6 +6,11 @@
   아무 순서로 추가해도 됩니다.
 -->
 
+## **COVE** (Learning to Orchestrate Vision Foundation Models for Multi-Task Dense Prediction) accepted at **AAAI 2027**.
+- date: 2026-12
+- venue: AAAI 2027
+- type: Paper
+
 ## **Robust Shadow Removal via Cross-Attentive Multi-Resolution Diffusion Models** accepted at **Neurocomputing**.
 - date: 2026-11-29
 - venue: Neurocomputing

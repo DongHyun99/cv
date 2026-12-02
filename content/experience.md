@@ -6,14 +6,12 @@
 -->
 
 ## Electronics and Telecommunications Research Institute (ETRI)
-- role: Post-M.S. Researcher · Visual Intelligence Research Section
-- date: 2025-02
-- period: 2025.02 – Present
-
-## Electronics and Telecommunications Research Institute (ETRI)
-- role: Research Associate · Visual Intelligence Research Section
+- role: Visual Intelligence Research Section
 - date: 2024-05
-- period: 2024.05 – 2025.01
+- period: 2024.05 – Present
+
+- **Post-M.S. Researcher** · 2025.02 – Present
+- **Research Associate** · 2024.05 – 2025.01
 
 ## Electronics and Telecommunications Research Institute (ETRI)
 - role: Research Intern · City & Geospatial ICT Research Section

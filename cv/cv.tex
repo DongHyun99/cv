@@ -13,393 +13,294 @@
 
 \documentclass[a4paper,11pt]{article}
 
-% Package imports
-\usepackage{latexsym}
+% ----------------------------------------------------------------------------
+% Packages
+% ----------------------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage{kotex}
 \usepackage{xcolor}
-\usepackage{float}
-\usepackage{ragged2e}
 \usepackage[empty]{fullpage}
-\usepackage{wrapfig}
-\usepackage{tabularx}
-\usepackage{titlesec}
 \usepackage{geometry}
-\usepackage{marvosym}
-\usepackage{verbatim}
+\usepackage{titlesec}
 \usepackage{enumitem}
 \usepackage{fancyhdr}
-\usepackage{multicol}
-\usepackage{graphicx}
-\usepackage{cfr-lm}
-\usepackage[T1]{fontenc}
 \usepackage{fontawesome5}
-\usepackage{kotex}
+\usepackage{needspace}
+\usepackage{hyperref}
 
-% Color definitions
+% ----------------------------------------------------------------------------
+% Layout
+% ----------------------------------------------------------------------------
 \definecolor{darkblue}{RGB}{0,0,139}
+\geometry{left=1.4cm, right=1.3cm, top=1.1cm, bottom=1.5cm}
 
-% Page layout
-\setlength{\multicolsep}{0pt}
 \pagestyle{fancy}
-\fancyhf{} % clear all header and footer fields
-\fancyfoot{}
+\fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
-\geometry{left=1.4cm, top=1.0cm, right=1.2cm, bottom=1cm}
-\setlength{\footskip}{5pt} % Addressing fancyhdr warning
+\cfoot{\footnotesize\color{gray} Donghyun Han \,$\cdot$\, CV \,$\cdot$\, \thepage}
+\setlength{\footskip}{20pt}
 
-% Hyperlink setup (loaded once, after fancyhdr)
-\usepackage{hyperref}
 \hypersetup{
     colorlinks=true,
     linkcolor=darkblue,
-    filecolor=darkblue,
     urlcolor=darkblue,
+    pdftitle={Donghyun Han - Curriculum Vitae},
+    pdfauthor={Donghyun Han},
 }
-
-% Custom box settings
-\usepackage[most]{tcolorbox}
-\tcbset{
-    frame code={},
-    center title,
-    left=0pt,
-    right=0pt,
-    top=0pt,
-    bottom=0pt,
-    colback=gray!20,
-    colframe=white,
-    width=\dimexpr\textwidth\relax,
-    enlarge left by=-2mm,
-    boxsep=4pt,
-    arc=0pt,outer arc=0pt,
-}
-
-% URL style
 \urlstyle{same}
 
-% Text alignment
 \raggedright
 \setlength{\tabcolsep}{0in}
+\setlength{\parindent}{0pt}
 
-% Section formatting
-\titleformat{\section}{
-  \vspace{-4pt}\scshape\raggedright\large
-}{}{0em}{}[\color{black}\titlerule \vspace{-7pt}]
+% Section headings
+\titleformat{\section}
+  {\scshape\raggedright\large\bfseries}{}{0em}{}[\color{black}\titlerule]
+\titlespacing*{\section}{0pt}{9pt}{4pt}
 
+\titleformat{\subsection}
+  {\raggedright\normalsize\bfseries\itshape}{}{0em}{}
+\titlespacing*{\subsection}{0pt}{4pt}{2pt}
+
+% ----------------------------------------------------------------------------
 % Custom commands
-\newcommand{\resumeItem}[2]{
-  \item{
-    \textbf{#1}{\hspace{0.5mm}#2 \vspace{-0.5mm}}
-  }
+% ----------------------------------------------------------------------------
+\newcommand{\me}{\textbf{Donghyun Han}}
+
+% Entry: {Institution}{Location}{Role / degree}{Dates}
+\newcommand{\entry}[4]{%
+  \item
+  \begin{tabular*}{\linewidth}[t]{l@{\extracolsep{\fill}}r}
+    \textbf{#1} & \textit{\small #4} \\
+    \textit{\small #3} & \small #2 \\
+  \end{tabular*}\vspace{-1.5mm}%
 }
 
-\newcommand{\resumePOR}[3]{
-\vspace{0.5mm}\item
-    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
-        \textbf{#1}\hspace{0.3mm}#2 & \textit{\small{#3}}
-    \end{tabular*}
-    \vspace{-2mm}
+% Role line inside a merged entry: {Role}{Dates}
+\newcommand{\role}[2]{%
+  \par\vspace{-0.6mm}\hspace*{1mm}%
+  \begin{tabular*}{\dimexpr\linewidth-1mm\relax}[t]{l@{\extracolsep{\fill}}r}
+    \small\textbf{\textit{#1}} & \textit{\small #2} \\
+  \end{tabular*}\par\vspace{-3mm}%
 }
 
-\newcommand{\resumeSubheading}[4]{
-\vspace{0.5mm}\item
-    \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
-        \textbf{#1} & \textit{\footnotesize{#4}} \\
-        \textit{\footnotesize{#3}} &  \footnotesize{#2}\\
-    \end{tabular*}
-    \vspace{-2.4mm}
+% Entry with a single line: {Title}{Dates}
+\newcommand{\shortentry}[2]{%
+  \item
+  \begin{tabular*}{\linewidth}[t]{l@{\extracolsep{\fill}}r}
+    \textbf{#1} & \textit{\small #2} \\
+  \end{tabular*}\vspace{-1.5mm}%
 }
-
-\newcommand{\resumeProject}[4]{
-\vspace{0.5mm}\item
-    \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
-        \textbf{#1} & \textit{\footnotesize{#3}} \\
-        \footnotesize{\textit{#2}} & \footnotesize{#4}
-    \end{tabular*}
-    \vspace{-2.4mm}
-}
-
-\newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{-4pt}}
 
 \renewcommand{\labelitemi}{$\vcenter{\hbox{\tiny$\bullet$}}$}
 \renewcommand{\labelitemii}{$\vcenter{\hbox{\tiny$\circ$}}$}
 
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*,labelsep=1mm]}
-\newcommand{\resumeHeadingSkillStart}{\begin{itemize}[leftmargin=*,itemsep=1.7mm, rightmargin=2ex]}
-\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=*,labelsep=1mm,itemsep=0.5mm]}
+\newenvironment{entries}
+  {\begin{itemize}[leftmargin=*, labelsep=1mm, itemsep=2mm, topsep=1mm]}
+  {\end{itemize}}
+\newenvironment{details}
+  {\begin{itemize}[leftmargin=*, labelsep=1mm, itemsep=0.3mm, topsep=1mm]\small}
+  {\end{itemize}}
 
-\newcommand{\resumeSubHeadingListEnd}{\end{itemize}\vspace{2mm}}
-\newcommand{\resumeHeadingSkillEnd}{\end{itemize}\vspace{-2mm}}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-2mm}}
-\newcommand{\cvsection}[1]{%
-\vspace{2mm}
-\begin{tcolorbox}
-    \textbf{\large #1}
-\end{tcolorbox}
-    \vspace{-4mm}
-}
+% Numbered reference list; label prefix as argument (e.g. {}, {D})
+\newenvironment{pubs}[1]
+  {\begin{enumerate}[label={[#1\arabic*]}, leftmargin=2.4em, labelsep=0.5em,
+                     align=left, itemsep=1.6mm, topsep=1mm]\small}
+  {\end{enumerate}}
 
-\newcolumntype{L}{>{\raggedright\arraybackslash}X}%
-\newcolumntype{R}{>{\raggedleft\arraybackslash}X}%
-\newcolumntype{C}{>{\centering\arraybackslash}X}%
+\newcommand{\links}[1]{\,#1}
+\newcommand{\lnk}[2]{[\href{#1}{#2}]}
 
-% Commands for icon sizing and positioning
-\newcommand{\socialicon}[1]{\raisebox{-0.05em}{\resizebox{!}{1em}{#1}}}
-\newcommand{\ieeeicon}[1]{\raisebox{-0.3em}{\resizebox{!}{1.3em}{#1}}}
-
-% Font options
-\newcommand{\headerfonti}{\fontfamily{phv}\selectfont} % Helvetica-like (similar to Arial/Calibri)
-\newcommand{\headerfontii}{\fontfamily{ptm}\selectfont} % Times-like (similar to Times New Roman)
-\newcommand{\headerfontiii}{\fontfamily{ppl}\selectfont} % Palatino (elegant serif)
-\newcommand{\headerfontiv}{\fontfamily{pbk}\selectfont} % Bookman (readable serif)
-\newcommand{\headerfontv}{\fontfamily{pag}\selectfont} % Avant Garde-like (similar to Trebuchet MS)
-\newcommand{\headerfontvi}{\fontfamily{cmss}\selectfont} % Computer Modern Sans Serif
-\newcommand{\headerfontvii}{\fontfamily{qhv}\selectfont} % Quasi-Helvetica (another Arial/Calibri alternative)
-\newcommand{\headerfontviii}{\fontfamily{qpl}\selectfont} % Quasi-Palatino (another elegant serif option)
-\newcommand{\headerfontix}{\fontfamily{qtm}\selectfont} % Quasi-Times (another Times New Roman alternative)
-\newcommand{\headerfontx}{\fontfamily{bch}\selectfont} % Charter (clean serif font)
-
+% ============================================================================
 \begin{document}
-\headerfontiii
+\fontfamily{ppl}\selectfont
 
+% ----------------------------------------------------------------------------
 % Header
+% ----------------------------------------------------------------------------
 \begin{center}
-    {\LARGE\textbf{Donghyun Han}}
+  {\LARGE\textbf{Donghyun Han}} \\[1.5mm]
+  \small
+  Post-M.S. Researcher, Visual Intelligence Research Section, ETRI, Daejeon, Korea \\[0.8mm]
+  \faEnvelope\ \href{mailto:mpolio2@etri.re.kr}{mpolio2@etri.re.kr} \ $\vert$ \
+  \faHome\ \href{https://donghyun99.github.io/cv/}{Homepage} \ $\vert$ \
+  \faGraduationCap\ \href{https://scholar.google.com/citations?user=nJieBt0AAAAJ&hl=en}{Google Scholar} \ $\vert$ \
+  \faGithub\ \href{https://github.com/DongHyun99}{GitHub} \ $\vert$ \
+  \faLinkedin\ \href{https://www.linkedin.com/in/donghyun99/}{LinkedIn}
 \end{center}
-\vspace{-6mm}
+\vspace{-5mm}
 
-\begin{center}
-    \small{
-    Post-M.S. Researcher, Visual Intelligence Research Section, ETRI, Daejeon, Korea \\
-    \faEnvelope\ \href{mailto:mpolio2@etri.re.kr}{mpolio2@etri.re.kr} \ $\vert$ \
-    \faHome\ \href{https://donghyun99.github.io/cv/}{Homepage} \ $\vert$ \
-    \faGraduationCap\ \href{https://scholar.google.com/citations?user=nJieBt0AAAAJ&hl=en}{Google Scholar} \ $\vert$ \
-    \faGithub\ \href{https://github.com/DongHyun99}{GitHub} \ $\vert$ \
-    \faLinkedin\ \href{https://www.linkedin.com/in/donghyun99/}{LinkedIn}
-    }
-\end{center}
-\vspace{-6mm}
+% ----------------------------------------------------------------------------
+\section{Research Interests}
+\small
+Vision Foundation Models \,$\cdot$\, Vision-Language Models \,$\cdot$\,
+Multimodal Learning \,$\cdot$\, Embodied AI \,$\cdot$\, World Models
+\normalsize
 
-\section{\textbf{Research Interests}}
-\vspace{1mm}
-\small{
-Vision Foundation Models,
-Vision-Language Models,
-Multimodal Learning,
-Embodied AI,
-World Models
-}
-\vspace{-2mm}
+% ----------------------------------------------------------------------------
+\section{Education}
+\begin{entries}
+  \entry{Kyonggi University}{Suwon, Korea}
+        {M.S. in Computer Science}{Mar. 2023 -- Feb. 2025}
+  \begin{details}
+    \item GPA: 4.25/4.50 \quad $\vert$ \quad Advisor: Prof. Byoung-Dai Lee
+    \item Thesis: \textit{Development of a Multi-Resolution Fusion Transformer-based
+          Diffusion Model for Improving the Generalization Performance of Shadow Removal}
+  \end{details}
 
+  \entry{Kyonggi University}{Suwon, Korea}
+        {B.S. in Computer Science and Engineering}{Mar. 2017 -- Feb. 2023}
+  \begin{details}
+    \item GPA: 3.61/4.50
+  \end{details}
+\end{entries}
 
+% ----------------------------------------------------------------------------
+\section{Research Experience}
+\begin{entries}
+  \entry{Electronics and Telecommunications Research Institute (ETRI)}{Daejeon, Korea}
+        {Visual Intelligence Research Section}{May 2024 -- Present}
+  \role{Post-M.S. Researcher}{Feb. 2025 -- Present}
+  \begin{details}
+    \item National R\&D project: \textit{Competency-Aware Machine Learning (CAML)}.
+    \item Developed task-adaptive, competency-aware routing over heterogeneous vision
+          foundation models (TAVER; ICT Express 2026).
+    \item Developed an orchestration framework that composes frozen vision foundation
+          models for multi-task dense prediction (COVE; AAAI 2027).
+    \item Studied token-efficient vision-language models via foveated visual token
+          compression (NeurIPS 2026 Workshop).
+  \end{details}
+  \role{Research Associate}{May 2024 -- Jan. 2025}
+  \begin{details}
+    \item Developed lightweight vision models for detecting illegal banners and outdoor advertisements.
+    \item Classified outdoor advertisements by combining scene text recognition results with an LLM.
+  \end{details}
 
-\section{\textbf{Research Experience}}
-\vspace{-0.4mm}
-  \resumeSubHeadingListStart
-  \resumeSubheading
-    {Electronics and Telecommunications Research Institute (ETRI)}{\textbf{Daejeon, Korea}}
-    {Post-M.S. Researcher}{Feb. 2025 -- Present}
-    \resumeItemListStart
-        \item \textbf{Visual Intelligence Research Section}
-        \item National R\&D Project (funded by IITP): Competency-Aware Machine Learning (CAML)
-        \item Developed task-adaptive, competency-aware routing over heterogeneous vision foundation models (TAVER, ICT Express 2026).
-        \item Developed an orchestration framework that composes frozen vision foundation models for multi-task dense prediction (COVE).
-        \item Researched token-efficient vision-language models via foveated visual token compression (NeurIPS 2026 Workshop).
-    \resumeItemListEnd
-  \resumeSubheading
-    {Electronics and Telecommunications Research Institute (ETRI)}{\textbf{Daejeon, Korea}}
-    {Research Associate}{May 2024 -- Jan. 2025}
-    \resumeItemListStart
-        \item \textbf{Visual Intelligence Research Section}
-        \item Developed lightweight vision models for illegal banner and outdoor advertisement detection.
-        \item Classified outdoor advertisements by combining scene text recognition results with an LLM.
-    \resumeItemListEnd
-  \resumeSubheading
-    {Electronics and Telecommunications Research Institute (ETRI)}{\textbf{Daejeon, Korea}}
-    {Research Intern}{Jul. 2022 -- Aug. 2022}
-    \resumeItemListStart
-        \item \textbf{City \& Geospatial ICT Research Section}
-        \item Developed a texture calibration module for an integrated geospatial digital-twin prototype.
-    \resumeItemListEnd
-  \resumeSubHeadingListEnd
-\vspace{-6mm}
+  \entry{Electronics and Telecommunications Research Institute (ETRI)}{Daejeon, Korea}
+        {Research Intern, City \& Geospatial ICT Research Section}{Jul. 2022 -- Aug. 2022}
+  \begin{details}
+    \item Developed a texture calibration module for an integrated geospatial digital-twin prototype.
+  \end{details}
+\end{entries}
 
-\section{\textbf{Education}}
-\vspace{-0.4mm}
-\resumeSubHeadingListStart
+% ----------------------------------------------------------------------------
+\section{Publications}
+\subsection{Conference Papers}
+\begin{pubs}{}
+  \item[{[C1]}] \me, Yuseok Bae, Jung Uk Kim, and Hyung-Il Kim.
+        ``Learning to Orchestrate Vision Foundation Models for Multi-Task Dense Prediction.''
+        \textit{AAAI Conference on Artificial Intelligence} \textbf{(AAAI)}, 2027. (\textbf{Accepted})
+        \lnk{https://arxiv.org/abs/2606.15765}{arXiv}
 
-\resumeSubheading
-{Kyonggi University}{\textbf{Suwon, Korea}}
-{M.S. in Computer Science}{Mar. 2023 -- Feb. 2025}
-\resumeItemListStart
-\item GPA: 4.25/4.50
-\item Advisor: Prof. Byoung-Dai Lee
-\item Thesis:
-Development of a Multi-Resolution Fusion Transformer-based Diffusion Model for Improving the Generalization Performance of Shadow Removal.
-\resumeItemListEnd
+  \item[{[W1]}] \me$^{*\dagger}$, JangHo Park$^{*}$, and Yuseok Bae.
+        ``Foveated Compression: Selective High-Resolution Preservation for Token-Efficient VLMs.''
+        \textit{NeurIPS Workshop} \textbf{(VLM4RWD)}, 2026.
+        \lnk{https://arxiv.org/abs/2610.07729}{arXiv}
+        \lnk{https://donghyun99.github.io/Foveated-Compression/}{Project} \\
+        {\footnotesize ($^{*}$Equal contribution, $^{\dagger}$Corresponding author)}
+\end{pubs}
 
-\resumeSubheading
-{Kyonggi University}{\textbf{Suwon, Korea}}
-{B.S. in Computer Science and Engineering}{Mar. 2017 -- Feb. 2023}
-\resumeItemListStart
-\item GPA: 3.61/4.50
-\resumeItemListEnd
+\subsection{Journal Articles}
+\begin{pubs}{}
+  \item[{[J3]}] \me, Yuseok Bae, and Byoung-Dai Lee.
+        ``Robust Shadow Removal via Cross-Attentive Multi-Resolution Diffusion Models.''
+        \textit{Neurocomputing}, 2026. (\textbf{Accepted})
 
-\resumeSubHeadingListEnd
-\vspace{-6mm}
+  \item[{[J2]}] \me, Yuseok Bae, Jung Uk Kim, and Hyung-Il Kim.
+        ``Task-adaptive Vision Experts Routing via Competency Learning Guided by Predictive Uncertainty.''
+        \textit{ICT Express}, 12(3):701--706, 2026.
+        \lnk{https://doi.org/10.1016/j.icte.2026.04.007}{Paper}
 
-% =====================================================================================================
+  \item[{[J1]}] \me\ and Byoung-Dai Lee.
+        ``Shadow Feature Refinement Network: Progressive Feature Refinement based on Knowledge
+        Distillation for Effective Shadow Removal.''
+        \textit{Multimedia Systems}, 31(6):449, 2025.
+        \lnk{https://doi.org/10.1007/s00530-025-02036-5}{Paper}
+        \lnk{https://donghyun99.github.io/SFRNet/}{Project}
+\end{pubs}
 
-\section{\textbf{Publications}}
+% ----------------------------------------------------------------------------
+\needspace{9\baselineskip}
+\section{Ongoing Research}
+\begin{entries}
+  \shortentry{Multi-Teacher Distillation for Open-Vocabulary Object Detection}{Oct. 2026 -- Present}
+  \begin{details}
+    \item In collaboration with Prof. Hyung-Il Kim (Chonnam National University).
+  \end{details}
 
-\noindent
-\textbf{Donghyun Han}$^{*\dagger}$, JangHo Park$^{*}$, and Yuseok Bae,
-``Foveated Compression: Selective High-Resolution Preservation for Token-Efficient VLMs,''
-\textbf{NeurIPS 2026 Workshop: VLM4RWD}, 2026.
-[\href{https://arxiv.org/abs/2610.07729}{arXiv}]
-[\href{https://donghyun99.github.io/Foveated-Compression/}{project}]
-{\footnotesize ($^{*}$Equal contribution, $^{\dagger}$Corresponding author)}
+  \shortentry{Analysis of Cropping Effects in Vision-Language Models}{Nov. 2026 -- Present}
+  \begin{details}
+    \item In collaboration with Dr. Kimin Yun (ETRI, UST); manuscript in preparation.
+  \end{details}
+\end{entries}
 
-\vspace{3mm}
-\noindent
-\textbf{Donghyun Han}, Yuseok Bae, Jung Uk Kim, and Hyung-Il Kim,
-``Learning to Orchestrate Vision Foundation Models for Multi-Task Dense Prediction,''
-\textbf{arXiv preprint}, 2026. (under review)
-[\href{https://arxiv.org/abs/2606.15765}{arXiv}]
+% ----------------------------------------------------------------------------
+\section{Domestic Publications}
+\begin{pubs}{D}
+  \item Joong-won Hwang, Kimin Yun, \me, and Yuseok Bae.
+        ``Emerging Trends in AI Research Driven by Foundation Models.''
+        \textit{Electronics and Telecommunications Trends}, 2025.
 
-\vspace{3mm}
-\noindent
-\textbf{Donghyun Han}, Yuseok Bae, and Byoung-Dai Lee,
-``Robust Shadow Removal via Cross-Attentive Multi-Resolution Diffusion Models,''
-\textbf{Neurocomputing}, 2026. (under revision, 2nd round)
+  \item Kanghyun Lee, Yuseok Bae, and \me.
+        ``Effective Visual Expert Routing for Multi-Task Learning.''
+        \textit{IEIE Conference}, 2025.
 
-\vspace{3mm}
-\noindent
-\textbf{Donghyun Han}, Yuseok Bae, Jung Uk Kim, and Hyung-Il Kim,
-``Task-adaptive Vision Experts Routing via Competency Learning Guided by Predictive Uncertainty,''
-\textbf{ICT Express}, 12 (3), 701--706, 2026. (SCIE, Q1)
-[\href{https://doi.org/10.1016/j.icte.2026.04.007}{paper}]
+  \item \me\ and Hyung-Il Kim.
+        ``Synergistic Effects of Combining Large Vision Encoders for Visual Recognition.''
+        \textit{Workshop on Image Processing and Image Understanding (IPIU)}, 2025.
 
-\vspace{3mm}
-\noindent
-\textbf{Donghyun Han} and Byoung-Dai Lee,
-``Shadow Feature Refinement Network: Progressive Feature Refinement based on Knowledge Distillation for Effective Shadow Removal,''
-\textbf{Multimedia Systems}, 31 (6), 449, 2025. (SCIE, Q2)
-[\href{https://doi.org/10.1007/s00530-025-02036-5}{paper}]
+  \item Chan Lee, \me, Yuseok Bae, Yongseok Cheon, and Hyung-Il Kim.
+        ``Outdoor Advertisement Classification Using LLM Integrated with Scene Text Recognition Results.''
+        \textit{AI Signal Processing Workshop}, 2024.
 
-% =====================================================================================================
+  \item Won-Jun Noh, Ki-Ryum Moon, \me, and Byoung-Dai Lee.
+        ``Deep Learning-Based Automatic Measurement System for Radiographic Indicators in Flatfoot Diagnosis.''
+        \textit{KIIS Fall Conference}, 2023.
 
-\section{\textbf{Ongoing Research}}
-\vspace{-0.4mm}
-  \resumeSubHeadingListStart
-  \resumePOR
-    {Multi-Teacher Distillation for Open-Vocabulary Object Detection}{}
-    {Oct. 2026 -- Present}
-    \resumeItemListStart
-        \item Research collaboration with Prof. Hyung-Il Kim (Chonnam National University).
-    \resumeItemListEnd
-  \resumeSubHeadingListEnd
-\vspace{-4mm}
-% =====================================================================================================
+  \item \me\ and Byoung-Dai Lee.
+        ``Deep Shadow Feature Refinement Network for Shadow Removal.''
+        \textit{KIIS Spring Conference}, 2023.
 
-\section{\textbf{Domestic Publications}}
+  \item Won-Jun Noh, Ki-Ryum Moon, \me, and Byoung-Dai Lee.
+        ``Development of a Lightweight Deep Learning Algorithm for Human Pose Estimation.''
+        \textit{KICS Winter Conference}, 2023.
 
-\noindent
-Joong-won Hwang, Kimin Yun, \textbf{Donghyun Han}, and Yuseok Bae,
-``Emerging Trends in AI Research Driven by Foundation Models,''
-\textbf{Electronics and Telecommunications Trends}, 2025.
+  \item \me, Min-Jong Kim, Tae-Kang Kim, Joon-Hoo Park, Su-Bin Jo, and Sang-Jin Kim.
+        ``Development of a Deep Learning-Based Object Detection System for Cell Counting.''
+        \textit{KIIT Undergraduate Paper Competition}, 2022.
 
-\vspace{2mm}
+  \item \me, Ki-Ryum Moon, and Byoung-Dai Lee.
+        ``GP-Based Pediatric Bone Age Assessment Using Deep Neural Networks.''
+        \textit{KIIS Fall Conference}, 2021.
+\end{pubs}
 
-\noindent
-Kang-Hyun Lee, Yuseok Bae, and \textbf{Donghyun Han},
-``Effective Visual Expert Routing for Multi-Task Learning,''
-\textbf{IEIE Conference}, 2025.
+% ----------------------------------------------------------------------------
+\section{Patent Applications}
+\begin{pubs}{P}
+  \item ``Method, Apparatus, and System for Restoring Artificial Neural Networks Using
+        Difference-Based Correction'' (차분 기반 보정을 이용한 인공 신경망의 복원 방법, 장치 및 시스템).
+        KR Patent Application No.~10-2026-0216998, filed Nov. 2026.
 
-\vspace{2mm}
+  \item ``Method and Device for Performing Task-Adaptive Visual Expert Routing Operations''
+        (태스크 적응형 시각 전문가 라우팅 동작을 수행하는 방법 및 장치).
+        US Patent Application No.~19/715,694 and KR Patent Application No.~10-2026-0103216,
+        filed Jun. 2026.
+\end{pubs}
 
-\noindent
-\textbf{Donghyun Han} and Hyung-Il Kim,
-``Synergistic Effects of Combining Large Vision Encoders for Visual Recognition,''
-\textbf{IPIU 2025}, 2025.
-
-\vspace{2mm}
-
-\noindent
-Chan Lee, \textbf{Donghyun Han}, Yuseok Bae, Yongseok Cheon, and Hyung-Il Kim,
-``Outdoor Advertisement Classification Using LLM Integrated with Scene Text Recognition Results,''
-\textbf{AI Signal Processing Workshop}, 2024.
-
-\vspace{2mm}
-
-\noindent
-Won-Jun Noh, Ki-Ryum Moon, \textbf{Donghyun Han}, and Byoung-Dai Lee,
-``Deep Learning-Based Automatic Measurement System for Radiographic Indicators in Flatfoot Diagnosis,''
-\textbf{KIIS Fall Conference}, 2023.
-
-\vspace{2mm}
-
-\noindent
-\textbf{Donghyun Han} and Byoung-Dai Lee,
-``Deep Shadow Feature Refinement Network for Shadow Removal,''
-\textbf{KIIS Spring Conference}, 2023.
-
-\vspace{2mm}
-
-\noindent
-Won-Jun Noh, Ki-Ryum Moon, \textbf{Donghyun Han}, and Byoung-Dai Lee,
-``Development of a Lightweight Deep Learning Algorithm for Human Pose Estimation,''
-\textbf{KICS Winter Conference}, 2023.
-
-\vspace{2mm}
-
-\noindent
-\textbf{Donghyun Han}, Min-Jong Kim, Tae-Kang Kim, Joon-Hoo Park, Su-Bin Jo, and Sang-Jin Kim,
-``Development of a Deep Learning-Based Object Detection System for Cell Counting,''
-\textbf{KIIT Undergraduate Paper Competition}, 2022.
-
-\vspace{2mm}
-
-\noindent
-\textbf{Donghyun Han}, Ki-Ryum Moon, and Byoung-Dai Lee,
-``GP-Based Pediatric Bone Age Assessment Using Deep Neural Networks,''
-\textbf{KIIS Fall Conference}, 2021.
-
-% =====================================================================================================
-
-\section{\textbf{Patent Applications}}
-
-\noindent
-차분 기반 보정을 이용한 인공 신경망의 복원 방법, 장치 및 시스템,
-KR Patent Application No. 2026-0216998, filed Nov. 2026.
-
-\vspace{2mm}
-
-\noindent
-Method and Device for Performing Task-Adaptive Visual Expert Routing Operations,
-US Patent Application No. 19/715694, filed Jun. 2026.
-
-\vspace{2mm}
-
-\noindent
-태스크 적응형 시각 전문가 라우팅 동작을 수행하는 방법 및 장치,
-KR Patent Application No. 2026-0103216, filed Jun. 2026.
-
-% =====================================================================================================
-
-\section{\textbf{Honors and Awards}}
-
-\begin{itemize}[leftmargin=0pt,label={}]
-\item Top 10\% (78th of 844 teams), LG Aimers Data Intelligence, LG AI Research, 2024.
-\item Honorable Mention, Digital Pathology AI Hackathon, Catholic University of Korea, 2023.
-\item Bronze Prize, Undergraduate Paper Competition, KIIT, 2022.
-\item Grand Prize, HealthHub Datathon, HealthHub, 2021.
-\item Silver Prize, Open Source Software Developer Competition, Ministry of Science and ICT, 2021.
-\item Gold Prize, Capstone Design and Idea Hackathon, KIIS, 2021.
-\item Outstanding Business Plan Award \& Honorable Mention, SW Startup Competition, Kyonggi University SW-Centered University Program, 2021.
-\item Excellence Award, Programming Competition, Kyonggi University, 2017.
-\end{itemize}
-
-% =====================================================================================================
+% ----------------------------------------------------------------------------
+\section{Honors and Awards}
+\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}r@{}}
+  \textbf{Top 10\%} (78th of 844 teams), LG Aimers Data Intelligence, LG AI Research & 2024 \\[0.6mm]
+  \textbf{Honorable Mention}, Digital Pathology AI Hackathon, Catholic University of Korea & 2023 \\[0.6mm]
+  \textbf{Bronze Prize}, Undergraduate Paper Competition, KIIT & 2022 \\[0.6mm]
+  \textbf{Grand Prize}, HealthHub Datathon, HealthHub & 2021 \\[0.6mm]
+  \textbf{Silver Prize}, Open Source Software Developer Competition, Ministry of Science and ICT & 2021 \\[0.6mm]
+  \textbf{Gold Prize}, Capstone Design and Idea Hackathon, KIIS & 2021 \\[0.6mm]
+  \textbf{Outstanding Business Plan Award \& Honorable Mention}, SW Startup Competition, SW-Centered University Program. & 2021 \\[0.6mm]
+  \textbf{Excellence Award}, Programming Competition, Kyonggi University & 2017 \\
+\end{tabular*}
+\normalsize
 
 \end{document}
-

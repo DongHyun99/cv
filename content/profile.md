@@ -8,7 +8,7 @@
 
 - native: 한동현
 - photo: images/profile.jpg
-- keywords: Vision Foundation Models · Vision-Language Models · Embodied AI · World Models
+- keywords: Vision Foundation Models · Vision-Language Models · Multimodal Learning · Embodied AI · World Models
 - position: Post-M.S. Researcher, Visual Intelligence Research Section
 - affiliation: ETRI
 - email: mpolio2@etri.re.kr

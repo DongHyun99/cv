@@ -12,5 +12,5 @@
 
 ## Kyonggi University
 - degree: B.S. in Computer Science and Engineering
-- date: 2017-05
+- date: 2017-03
 - period: 2017.03 – 2023.02

@@ -8,7 +8,7 @@ const path = require("path");
 const ROOT = path.resolve(__dirname, "..");
 const OUT = path.join(ROOT, "_site");
 // 배포하지 않는 것들
-const SKIP = new Set([".git", ".github", ".gjc", ".omc", "_site", "scripts", "cv", "paper", "node_modules"]);
+const SKIP = new Set([".git", ".github", ".gjc", ".omc", "_site", "scripts", "cv", "paper", "node_modules", "theme-samples"]);
 
 const app = require(path.join(ROOT, "assets/app.js"));
 const inRoot = p => {

@@ -32,6 +32,7 @@ CV/
 │   ├── research.md
 │   ├── experience.md
 │   ├── education.md
+│   ├── domestic.md       국내 학회·학술지 논문
 │   └── awards.md
 ├── images/
 │   ├── profile.jpg       프로필 사진 (profile.md 의 photo 경로)
@@ -153,6 +154,17 @@ uv run --with pymupdf python -c "import pymupdf,sys;p=pymupdf.open(sys.argv[1])[
 | `role` / `degree` | 직함 · 학위 (한 줄 설명) |
 | `date` | 정렬 기준 (시작 시점) |
 | `period` | (선택) 화면에 보일 기간, 예: `2023 – present`. 없으면 `date` 표시 |
+
+### `domestic.md`
+
+국내 논문. 썸네일·버튼 없이 `연도 | 제목`, 아래 줄에 `저자 · 학회명`으로 짧게 표시된다.
+
+| 키 | 설명 |
+|---|---|
+| `## 논문 제목` | |
+| `date` | 정렬 기준. 연도만 적어도 됨, 같은 날짜는 적은 순서대로 |
+| `authors` | 저자. 본인 이름은 `**굵게**` |
+| `venue` | 학회·학술지명 |
 
 ### `awards.md`
 

@@ -18,7 +18,7 @@
 - tag: Vision Foundation Models, National R&D
 - org: ETRI · IITP
 - period: 2025.02 – present
-- metric: ICT Express 2026 · arXiv 2026 · KR/US patent applications
+- metric: ICT Express 2026 · AAAI 2027 · KR/US patent applications
 - video: https://youtu.be/g10wZSveKRg
 - caption: CAML project introduction video
 

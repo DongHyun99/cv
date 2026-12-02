@@ -12,6 +12,7 @@ const SECTIONS = [
   { id: "research", title: "Research Projects", file: "research.md", render: renderResearch },
   { id: "experience", title: "Experience", file: "experience.md", render: renderTimeline },
   { id: "education", title: "Education", file: "education.md", render: renderTimeline },
+  { id: "domestic", title: "Domestic Publications", file: "domestic.md", render: renderDomestic },
   { id: "awards", title: "Awards", file: "awards.md", render: renderAwards },
 ];
 
@@ -309,6 +310,15 @@ function renderTimeline(doc) {
   return `<table>${byDate(doc.entries).map(e => {
     const sub = e.fields.role || e.fields.degree;
     return `<tr><td>${when(e)}</td><td><b>${inline(e.title)}</b>${sub ? `<br><span class="mut">${inline(sub)}</span>` : ""}${desc(e)}</td></tr>`;
+  }).join("")}</table>`;
+}
+
+// 국내 논문: 연도 | 제목, 아래에 저자 · 학회명 (썸네일·버튼 없이 짧게)
+function renderDomestic(doc) {
+  return `<table>${byDate(doc.entries).map(e => {
+    const f = e.fields;
+    const sub = [f.authors && authors(f.authors), f.venue && `<em>${inline(f.venue)}</em>`].filter(Boolean).join(" · ");
+    return `<tr><td>${when(e)}</td><td>${inline(e.title)}${sub ? `<br><span class="mut">${sub}</span>` : ""}${desc(e)}</td></tr>`;
   }).join("")}</table>`;
 }
 
