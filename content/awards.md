@@ -22,7 +22,7 @@
 ## Gold Prize, Capstone Design and Idea Hackathon @ KIIS
 - date: 2021
 
-## Outstanding Business Plan Award & Honorable Mention, SW Startup Competition @ SW-Centered University Program
+## Honorable Mention, SW Startup Competition @ SW-Centered University Program
 - date: 2021
 
 ## Excellence Award, Programming Competition @ Kyonggi University
