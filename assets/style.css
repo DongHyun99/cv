@@ -66,6 +66,9 @@ table { width: 100%; border-collapse: collapse; font-size: 16px; }
 td { padding: 7px 0; vertical-align: top; }
 td:first-child { width: 92px; color: var(--mut); font-weight: 600; white-space: nowrap; padding: 8px 16px 0 0; font-size: 15px; font-variant-numeric: tabular-nums; }
 td b { color: var(--tx); }
+/* News 는 논문 제목이 길어서 한 단계 작게 */
+#news table { font-size: 14px; line-height: 1.55; }
+#news td:first-child { font-size: 13.5px; padding-top: 7px; }
 
 /* Badges: 뉴스 종류(Paper, Position …)는 폭을 맞춰 본문 시작 위치를 정렬 */
 .bd { display: inline-block; min-width: 74px; text-align: center; font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; border-radius: 3px; padding: 1px 8px; margin-right: 10px; vertical-align: 1px; background: var(--b, var(--soft)); color: var(--f, var(--ac)); }

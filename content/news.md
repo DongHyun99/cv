@@ -6,7 +6,7 @@
   아무 순서로 추가해도 됩니다.
 -->
 
-## **COVE** (Learning to Orchestrate Vision Foundation Models for Multi-Task Dense Prediction) accepted at **AAAI 2027**.
+## **Learning to Orchestrate Vision Foundation Models for Multi-Task Dense Prediction** accepted at **AAAI 2027**.
 - date: 2026-12
 - venue: AAAI 2027
 - type: Paper
@@ -16,22 +16,17 @@
 - venue: Neurocomputing
 - type: Paper
 
-## **Foveated Compression** accepted at the **NeurIPS 2026 Workshop (VLM4RWD)**.
+## **Foveated Compression: Selective High-Resolution Preservation for Token-Efficient VLMs** accepted at the **NeurIPS 2026 Workshop (VLM4RWD)**.
 - date: 2026-10
 - venue: NeurIPS 2026 Workshop (VLM4RWD)
 - type: Paper
 
-## **COVE** (Learning to Orchestrate Vision Foundation Models for Multi-Task Dense Prediction) released on **arXiv**.
-- date: 2026-06
-- venue: arXiv
-- type: Preprint
-
-## **TAVER** published in **ICT Express**.
+## **Task-adaptive Vision Experts Routing via Competency Learning Guided by Predictive Uncertainty** published in **ICT Express**.
 - date: 2026-04
 - venue: ICT Express
 - type: Paper
 
-## **SFR-Net** published in **Multimedia Systems**.
+## **Shadow Feature Refinement Network: Progressive Feature Refinement based on Knowledge Distillation for Effective Shadow Removal** published in **Multimedia Systems**.
 - date: 2025-12
 - venue: Multimedia Systems
 - type: Paper
