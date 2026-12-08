@@ -72,7 +72,7 @@ CV/
 | `photo` | 사진 경로, 예: `images/profile.jpg` |
 | `keywords` | 이름 아래 키워드 줄 |
 | `position`, `affiliation` | 직함, 소속 |
-| `email`, `scholar`, `alphaxiv`, `github`, `linkedin`, `twitter`, `cv` | 있는 것만 링크 버튼으로 표시 |
+| `email`, `scholar`, `github`, `linkedin`, `twitter`, `cv` | 있는 것만 링크 버튼으로 표시 |
 | `stats` | 소개 아래 회색 요약 한 줄 |
 | 일반 문단 | 소개(bio). `**굵게**` 부분은 포인트 색으로 강조 |
 

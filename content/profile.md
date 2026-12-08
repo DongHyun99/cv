@@ -12,8 +12,7 @@
 - position: Post-M.S. Researcher, Visual Intelligence Research Section
 - affiliation: ETRI
 - email: mpolio2@etri.re.kr
-- scholar: https://scholar.google.com/citations?user=nJieBt0AAAAJ
-- alphaxiv: https://www.alphaxiv.org/@donghyun-han
+- scholar: https://scholar.google.com/citations?hl=ko&user=nJieBt0AAAAJ&view_op=list_works&sortby=pubdate
 - github: https://github.com/DongHyun99
 - linkedin: https://www.linkedin.com/in/donghyun99/
 - cv: files/cv.pdf
